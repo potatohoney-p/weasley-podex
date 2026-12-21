@@ -141,3 +141,33 @@ Upstream identifiers remain in the code, for example `jaw-ceo`, `jawcode`,
   upstream `lidge-jun/cli-jaw-skills` repository, which has no license file.
   The main application does not fetch a remote catalog unless
   `WEASLEY_PODEX_SKILLS_REPO` is set.
+
+## Local test run for the attribution changes
+
+The full unit suite was run on 2026-12-21 before and after the attribution
+commits, using the CI test steps (`npm ci --ignore-scripts`,
+`npm rebuild better-sqlite3`, `npm run build`,
+`WEASLEY_PODEX_TEST_CONCURRENCY=2 npm test`, `npm run gate:all`).
+Environment: Windows 11 (Git Bash), Node v26.1.0, npm 11.13.0. CI runs these
+steps, among others, on ubuntu-latest with Node 24. For the after row,
+`gate:all` ran at `0c18c04`, which differs from `6d1901a` only by this
+document.
+
+| Commit | Test files | Tests | Pass | Fail | Skipped | `gate:all` |
+|---|---|---|---|---|---|---|
+| `2a81d39` (before) | 782 | 5,680 | 5,603 | 10 | 67 | 14/14 pass |
+| `6d1901a` (after) | 783 | 5,687 | 5,610 | 10 | 67 | 14/14 pass |
+
+The 7 added tests are the 6 in `tests/unit/upstream-attribution.test.ts`
+(all 6 fail when run against `2a81d39`) and 1 in
+`tests/unit/skills-source-policy.test.ts`. The same 10 failures occur before
+and after, and again when the 10 files are re-run alone, so they are not
+caused by these changes. Nine are whole-file failures: the test process
+aborts with a libuv assertion on Windows
+(`Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c`),
+and no individual test case in those files is reported as failing.
+One (`build output CLI reports valid output from a path needing URL encoding`
+in `tests/unit/web-ui-build-output-guard.test.ts`)
+expects empty stderr and receives Node 26's `DEP0205` deprecation warning for
+`module.register()`. The `Tests` workflow on `main` passed for `2a81d39`
+(run 40839885196).
