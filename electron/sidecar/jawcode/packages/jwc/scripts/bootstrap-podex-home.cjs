@@ -5,7 +5,13 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 
-const DEFAULT_SKILLS_REPO = "https://github.com/potatohoney-p/podex-skills.git";
+// Default skills catalog: the upstream CLI-JAW skills repository maintained by
+// the CLI-JAW authors (https://github.com/lidge-jun/cli-jaw-skills), the same
+// default as upstream CLI-JAW v2.2.9. The URL used after the rename
+// (potatohoney-p/podex-skills) was never published and returns 404. The
+// upstream repository has no license file; set JWC_podex_SKILLS_REPO to use a
+// catalog you have reviewed instead.
+const DEFAULT_SKILLS_REPO = "https://github.com/lidge-jun/cli-jaw-skills.git";
 const CLONE_COOLDOWN_MS = 10 * 60 * 1000;
 const CLONE_TIMEOUT_MS = 80_000;
 const BASE_AUTO_ACTIVATE = new Set([

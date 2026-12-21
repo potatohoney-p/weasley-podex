@@ -86,6 +86,18 @@ test('skills distribution uses shell-free git arguments and contains no retired 
     }
 });
 
+test('jwc sidecar bootstrap defaults to the upstream CLI-JAW skills catalog, not the retired URL', () => {
+    const bootstrap = fs.readFileSync(join(
+        import.meta.dirname,
+        '../../electron/sidecar/jawcode/packages/jwc/scripts/bootstrap-podex-home.cjs',
+    ), 'utf8');
+
+    assert.match(bootstrap, /^const DEFAULT_SKILLS_REPO = "https:\/\/github\.com\/lidge-jun\/cli-jaw-skills\.git";$/m);
+    assert.doesNotMatch(bootstrap, /potatohoney-p\/podex-skills\.git/);
+    assert.match(bootstrap, /process\.env\.JWC_podex_SKILLS_REPO \|\| DEFAULT_SKILLS_REPO/);
+    assert.match(bootstrap, /execFileSync\("git", \["clone", "--depth", "1", repo, tmp\]/);
+});
+
 test('configured repository clone treats metacharacters in local paths as data', () => {
     const root = fs.mkdtempSync(join(os.tmpdir(), 'weasley-skills-clone-'));
     try {
