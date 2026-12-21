@@ -121,6 +121,7 @@ removed). Dates are author dates.
 | `7e087bb` | 2026-12-21 | - | Restore stripped license metadata: 785 + 574 per-package `license` fields in the two npm lockfiles (copied from the v2.2.9 lockfiles only for otherwise identical entries), MIT license of the `jwc` and `claude-e` sub-packages, Electron package license | 6 | +1,589 / -204 |
 | `6d1901a` | 2026-12-21 | - | Point the `jwc` sidecar's default skills catalog back to upstream `lidge-jun/cli-jaw-skills`; the renamed URL never existed | 2 | +19 / -1 |
 | `9348443` | 2026-12-21 | - | Credit CLI-JAW and state `Apache-2.0 AND MIT` in the GitHub Pages footers (`docs/index.html`, `docs/windows.html`), which had said `Apache-2.0 License` since `21dd23c`; footer attribution test; `structure/infra.md` package metadata aligned with `package.json` | 4 | +23 / -4 |
+| `40f17ef` | 2026-12-21 | - | Credit CLI-JAW in the copyright line of the root `LICENSE` (Apache-2.0 appendix), which is the file GitHub's License tab shows; NOTICE attribution test extended to cover it | 2 | +11 / -2 |
 
 ## What remains upstream code
 
@@ -131,9 +132,15 @@ the memory runtime, browser and CDP automation, the Web UI and manager
 dashboard, the Electron desktop shell, the vendored `jawcode` sidecar,
 the `claude-e` Rust crate, the developer documentation under `docs/dev/`,
 the localized README bodies, and `CHANGELOG.md`. For example,
-`src/orchestrator/state-machine.ts` differs from upstream only in six brand
-strings, and `src/telegram/bot.ts` and `src/memory/indexing.ts` are identical
-after normalization.
+`src/telegram/bot.ts` and `src/memory/indexing.ts` are byte-identical to
+v2.2.9. A raw `git diff cfecea6 2a81d39 -- src/orchestrator/state-machine.ts`
+shows +32 / -31 lines; 25 of the 31 removed lines change only the `cli-jaw`
+command name in prompt text to `weasley-podex`. After the brand normalization
+of method 1, six changed lines remain, and all of them are renames: a comment
+that named `jaw.db`, three `[jaw:pabcd]` log prefixes, and two prompt lines
+that name the new data directories (`~/.weasley/podex*`, legacy `~/.podex*`)
+and `WEASLEY_PODEX_HOME` instead of `~/.cli-jaw*` and `JAW_HOME`. The
+remaining added line is a blank line at the end of the file.
 
 Upstream identifiers remain in the code, for example `jaw-ceo`, `jawcode`,
 `jawHome`, and the legacy reminders identifier `ai.lidge.jaw.reminders` in
@@ -148,10 +155,25 @@ Upstream identifiers remain in the code, for example `jaw-ceo`, `jawcode`,
   for any `package.json` version on `main` that is not yet on npm
   (`.github/workflows/publish.yml`), so a corrected release is an owner
   decision.
-- The `jwc` sidecar bootstrap clones its default skills catalog from the
-  upstream `lidge-jun/cli-jaw-skills` repository, which has no license file.
-  The main application does not fetch a remote catalog unless
-  `WEASLEY_PODEX_SKILLS_REPO` is set.
+- The bootstrap script of the vendored `jwc` package
+  (`electron/sidecar/jawcode/packages/jwc/scripts/bootstrap-podex-home.cjs`),
+  which that package runs on postinstall and through its `bootstrap:podex`
+  script, does an unpinned `git clone --depth 1` of the upstream
+  `lidge-jun/cli-jaw-skills` repository, which has no license file. Upstream
+  v2.2.9 does the same. The main application follows a different policy: it
+  fetches no remote catalog unless `WEASLEY_PODEX_SKILLS_REPO` is set. The
+  `jwc` clone is skipped if `CI=true`, `JWC_SAFE=1` or
+  `JWC_SKIP_podex_BOOTSTRAP=1` is set, or if `JWC_podex_SKILLS_SOURCE_DIR`
+  names a local source; `JWC_podex_SKILLS_REPO` replaces the clone URL. The
+  `jwc` package is not an npm workspace of this repository, and
+  `scripts/check-electron-sidecar-no-jwc.cjs` keeps it out of the Electron
+  sidecar bundle. Making this clone opt-in, like the main application, is an
+  owner decision.
+- GitHub detects a repository's license from the root `LICENSE` file only, so
+  the repository page and the GitHub API report `Apache-2.0`. The MIT-licensed
+  CLI-JAW portion is stated in `NOTICE`, `LICENSES/MIT-CLI-JAW.txt`, the
+  copyright line of `LICENSE`, the `Apache-2.0 AND MIT` license field of
+  `package.json`, and the README fork notices.
 - `package.json` and `electron/package.json` keep `"author": "Weasley
   Contributors"`, which `tests/unit/weasley-podex-rebrand-contract.test.ts`
   pins. Upstream's value was `"CLI-JAW Contributors"`. The CLI-JAW authors are
