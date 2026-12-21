@@ -1,5 +1,7 @@
 # Changelog
 
+> **Upstream history:** Entries up to and including 2.2.9 are upstream [CLI-JAW](https://github.com/lidge-ai/cli-jaw) release history by CLI-Jaw Contributors (MIT License); at the time of this note, every entry in this file (the latest is 1.6.0) is upstream history. This history was carried over when this repository was imported from CLI-JAW v2.2.9 (commit `cfecea6`) and describes upstream work, not changes made in this repository; product and command names in it were mechanically renamed at import. Changes made in this repository after the import are listed in [docs/DIFFERENCES_FROM_UPSTREAM.md](docs/DIFFERENCES_FROM_UPSTREAM.md).
+
 This changelog is intentionally long-form. `v1.6.0` is the first release that fully documents the product and platform changes accumulated since `v1.2.0`.
 
 ---

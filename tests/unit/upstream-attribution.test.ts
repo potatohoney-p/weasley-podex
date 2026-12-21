@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+// Weasley Podex is a fork of CLI-JAW (MIT). These checks keep the upstream
+// copyright and permission notice, and the license metadata that goes with
+// it, from being dropped again by a rename or a metadata rewrite.
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const read = (path: string): string => readFileSync(join(root, path), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+
+const UPSTREAM_URL = 'https://github.com/lidge-ai/cli-jaw';
+const UPSTREAM_COPYRIGHT = 'Copyright (c) 2026 CLI-Jaw Contributors';
+// sha256 of LICENSE at lidge-ai/cli-jaw tag v2.2.9 (cfecea60f2af7ba870a89c1fbd271aebc20eacd5), LF line endings.
+const UPSTREAM_LICENSE_SHA256 = '92ecc936c28b4aea44cf73a0ffcf160f1a9d080ccba80b450f8c9bd72cd31315';
+
+test('upstream MIT license text is kept verbatim', () => {
+    const text = read('LICENSES/MIT-CLI-JAW.txt');
+    assert.equal(createHash('sha256').update(text).digest('hex'), UPSTREAM_LICENSE_SHA256);
+    assert.ok(text.includes(UPSTREAM_COPYRIGHT));
+    assert.ok(text.includes('Permission is hereby granted, free of charge'));
+});
+
+test('NOTICE credits CLI-JAW and points at the upstream license', () => {
+    const notice = read('NOTICE');
+    assert.ok(notice.includes(UPSTREAM_URL));
+    assert.ok(notice.includes(UPSTREAM_COPYRIGHT));
+    assert.ok(notice.includes('LICENSES/MIT-CLI-JAW.txt'));
+    assert.ok(notice.includes('cfecea60f2af7ba870a89c1fbd271aebc20eacd5'));
+});
+
+test('every README starts with the fork notice', () => {
+    for (const path of ['README.md', 'README.ko.md', 'README.ja.md', 'README.zh-CN.md']) {
+        const readme = read(path);
+        assert.ok(readme.startsWith('> **Fork notice:**'), `${path} must start with the fork notice`);
+        const banner = readme.slice(0, readme.indexOf('\n'));
+        assert.ok(banner.includes(UPSTREAM_URL), `${path} fork notice must link the upstream`);
+        assert.ok(banner.includes('LICENSES/MIT-CLI-JAW.txt'), `${path} fork notice must link the upstream license`);
+    }
+});
+
+test('package metadata declares the MIT upstream portion and ships its license', () => {
+    const pkg = JSON.parse(read('package.json'));
+    assert.equal(pkg.license, 'Apache-2.0 AND MIT');
+    assert.ok(pkg.files.includes('LICENSES/'), 'npm package must include LICENSES/');
+    assert.ok(pkg.files.includes('NOTICE'), 'npm package must include NOTICE');
+    assert.ok(
+        (pkg.contributors ?? []).some((entry: string) => entry.includes('CLI-Jaw Contributors') && entry.includes(UPSTREAM_URL)),
+        'package.json contributors must credit CLI-Jaw Contributors',
+    );
+});

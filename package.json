@@ -3,7 +3,10 @@
     "version":  "2.2.9",
     "description":  "Weasley Podex — a local multi-runtime AI assistant for Web, Terminal, Telegram, Discord, and desktop workflows",
     "author": "Weasley Contributors",
-    "license": "Apache-2.0",
+    "contributors": [
+        "CLI-Jaw Contributors (https://github.com/lidge-ai/cli-jaw)"
+    ],
+    "license": "Apache-2.0 AND MIT",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/potatohoney-p/weasley-podex.git"
@@ -47,6 +50,7 @@
     "scripts/",
                   "LICENSE",
                   "NOTICE",
+    "LICENSES/",
                   "README.md",
                   "package.json"
               ],

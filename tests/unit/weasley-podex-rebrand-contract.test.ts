@@ -11,7 +11,7 @@ test('package metadata exposes only the Weasley Podex CLI', () => {
     const pkg = JSON.parse(read('package.json'));
     assert.equal(pkg.name, 'weasley-podex');
     assert.equal(pkg.author, 'Weasley Contributors');
-    assert.equal(pkg.license, 'Apache-2.0');
+    assert.equal(pkg.license, 'Apache-2.0 AND MIT');
     assert.equal(pkg.bin['weasley-podex'], 'dist/bin/podex.js');
     assert.deepEqual(Object.keys(pkg.bin), ['weasley-podex']);
     assert.equal(existsSync(join(root, 'bin/podex-legacy.ts')), false);
@@ -52,6 +52,7 @@ test('only the generated product mark remains in packaged product assets', () =>
         'docs/assets/weasley-podex-mark.png',
         'LICENSE',
         'NOTICE',
+        'LICENSES/MIT-CLI-JAW.txt',
     ]) assert.equal(existsSync(join(root, path)), true, `${path} must exist`);
 
     for (const path of [

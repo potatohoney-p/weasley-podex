@@ -1,3 +1,5 @@
+> **Fork notice:** Weasley Podex is a modified fork of [CLI-JAW](https://github.com/lidge-ai/cli-jaw) by CLI-Jaw Contributors (MIT License), imported from upstream release v2.2.9 (commit [`cfecea6`](https://github.com/lidge-ai/cli-jaw/commit/cfecea60f2af7ba870a89c1fbd271aebc20eacd5), 2026-07-27). The upstream git history was not carried into this repository, and most of the code here is CLI-JAW code. Changes made after the import (renaming, legacy-name migration, and a set of fixes with regression tests) are licensed under Apache-2.0. See [NOTICE](NOTICE), [LICENSES/MIT-CLI-JAW.txt](LICENSES/MIT-CLI-JAW.txt), and [docs/DIFFERENCES_FROM_UPSTREAM.md](docs/DIFFERENCES_FROM_UPSTREAM.md).
+
 <div align="center">
 
 <img src="public/assets/weasley-podex-mark.png" width="180" alt="Weasley Podex circuit mark">
@@ -636,3 +638,7 @@ Architecture details: [ARCHITECTURE.md](https://github.com/potatohoney-p/weasley
 2. `npm run build && npm run build:frontend && npm test`
 3. For release-sensitive changes, also run `npm run gate:all` and any focused checks for the touched surface.
 4. Submit a PR
+
+## License
+
+Code derived from [CLI-JAW](https://github.com/lidge-ai/cli-jaw) is under the MIT License (Copyright (c) 2026 CLI-Jaw Contributors); see [LICENSES/MIT-CLI-JAW.txt](LICENSES/MIT-CLI-JAW.txt). Changes made in this repository after the import are under the Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).

@@ -128,6 +128,7 @@ test('RH-008: root npm package stays lean and excludes Electron app/deps', () =>
         'scripts/',
         'LICENSE',
         'NOTICE',
+        'LICENSES/',
         'README.md',
         'package.json',
     ]);
