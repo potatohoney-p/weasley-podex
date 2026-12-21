@@ -39,10 +39,14 @@ license text and this metadata.
 
 ## How the comparison was measured
 
-The figures below come from a provenance audit run on 2026-12-21 against
-upstream tag v2.2.9 and this repository at `2a81d39` (the last commit on
-`main` before the attribution work). Blobs were read directly from the git
-object stores, so line-ending conversion did not affect the counts.
+The figures below compare upstream tag v2.2.9 with this repository at
+`2a81d39` (the last commit on `main` before the attribution work). Methods 1
+and 2 come from an external provenance audit run on 2026-12-21; the audit's
+comparison scripts are not part of this repository, so treat those figures as
+reported, not as reproducible from this repository alone. Method 3 uses only
+`git` and public data and is the check a reader can reproduce. The audit read
+blobs directly from the git object stores, so line-ending conversion did not
+affect the counts.
 
 1. **Normalized line matching.** Both sides were normalized: UTF-8 BOM
    stripped, CRLF converted to LF, trailing whitespace stripped, brand tokens
@@ -56,33 +60,39 @@ object stores, so line-ending conversion did not affect the counts.
    upstream file and of all upstream files. This method also counts upstream
    lines that were deleted, which method 1 does not see.
 3. **Raw git diff, no normalization.** Reproducible with public data: fetch
-   tag `v2.2.9` from the upstream repository into a clone of this repository,
-   then run `git diff --shortstat -M cfecea6 <commit>`. Renamed identifiers
-   count as changed lines here, so this overstates the amount of new work.
+   tag `v2.2.9` from the upstream repository into a clone of this repository
+   (`git fetch https://github.com/lidge-ai/cli-jaw.git tag v2.2.9`), then run
+   `git diff --shortstat -M cfecea6 <commit>`. Renamed identifiers count as
+   changed lines here, so this overstates the amount of new work.
 
-| Measure | Result |
-|---|---|
-| Method 1, import commit `f3f5181` | 427,524 of 428,437 text lines match upstream (99.79%). 0 new files. |
-| Method 2, import commit `f3f5181` | No new keys or values: the 273 added lines are JSON re-serialization of three `package.json` files. 1,709 non-blank upstream lines deleted: 17 in `LICENSE` and 1,692 in 12 other files. Apart from the re-serialization, the deleted lines (about 1,419) are the license, author and URL metadata listed above. |
-| Method 1, `2a81d39` | 413,229 of 425,141 text lines match upstream (97.20%); 11,912 lines (2.80%) do not. |
-| Method 2, `2a81d39` | 9,422 of 379,155 non-blank lines (2.48%) occur nowhere in v2.2.9; 10,697 (2.82%) are absent from the corresponding upstream file. |
-| Method 3, `cfecea6..f3f5181` | 693 files changed, +5,692 / -6,501 |
-| Method 3, `cfecea6..2a81d39` | 1,011 files changed, +15,159 / -19,238 |
+| Measure | Source | Result |
+|---|---|---|
+| Method 1, import commit `f3f5181` | external audit | 427,524 of 428,437 text lines match upstream (99.79%). 0 new files. |
+| Method 2, import commit `f3f5181` | external audit | No new keys or values: the 273 added lines are JSON re-serialization of three `package.json` files. 1,709 non-blank upstream lines deleted: 17 in `LICENSE` and 1,692 in 12 other files. Apart from the re-serialization, the deleted lines (about 1,419) are the license, author and URL metadata listed above. |
+| Method 1, `2a81d39` | external audit | 413,229 of 425,141 text lines match upstream (97.20%); 11,912 lines (2.80%) do not. |
+| Method 2, `2a81d39` | external audit | 9,422 of 379,155 non-blank lines (2.48%) occur nowhere in v2.2.9; 10,697 (2.82%) are absent from the corresponding upstream file. |
+| Method 3, `cfecea6..f3f5181` | `git diff`, reproducible | 693 files changed, +5,692 / -6,501 |
+| Method 3, `cfecea6..2a81d39` | `git diff`, reproducible | 1,011 files changed, +15,159 / -19,238 |
 
 ## Own-authored share
 
 At `2a81d39`, about 2.5% to 2.8% of the text lines differ from upstream v2.2.9
-(methods 1 and 2 above). Treat this as an upper bound for authored code: it
-includes one- to three-line rename side effects spread over hundreds of files,
-the Apache-2.0 LICENSE boilerplate, and lockfile churn.
+(methods 1 and 2 above, as reported by the external audit). Treat this as an
+upper bound for authored code: it includes one- to three-line rename side
+effects spread over hundreds of files, the Apache-2.0 LICENSE boilerplate, and
+lockfile churn.
 
 The clearest own work is the 13 fix commits merged through PR #14. Together
 they change 51 files, +2,292 / -176 lines (from `git log --numstat`): tests
 +1,635 / -8, source and scripts (`src/`, `lib/`, `bin/`, `scripts/`) +508 / -132,
-docs and other files +149 / -36. The audit checked their added lines against
-later upstream releases (v2.2.10 to v2.17.78): 36 of 1,509 added lines of at
-least 25 characters (2.4%) also appear there, which is consistent with
-incidental generic lines. New files such as `src/goal-run/persistence.ts` and
+docs and other files +149 / -36. The external audit checked whether their
+added lines were ported from later upstream code. It sampled eight upstream
+tags between v2.2.10 and v2.17.78 (`v2.2.10`, `v2.2.25`, `v2.3.0`, `v2.17.0`,
+`v2.17.30`, `v2.17.60`, `v2.17.73`, `v2.17.78`) and the upstream tag
+`archive/main-261107`; it did not check every release. Of the 1,509 added
+lines of at least 25 characters, 36 (2.4%) appear in those sampled trees but
+not in v2.2.9, which is consistent with incidental generic lines. New files
+such as `src/goal-run/persistence.ts` and
 `src/browser/adaptive-fetch/github-repository.ts` do not exist upstream.
 
 ## Changes made after the import
@@ -110,6 +120,7 @@ removed). Dates are author dates.
 | `c3eae37` | 2026-12-21 | - | Restore the CLI-JAW MIT notice: `LICENSES/MIT-CLI-JAW.txt`, NOTICE, README fork notices, CHANGELOG note, `package.json` license `Apache-2.0 AND MIT`, attribution tests | 11 | +125 / -4 |
 | `7e087bb` | 2026-12-21 | - | Restore stripped license metadata: 785 + 574 per-package `license` fields in the two npm lockfiles (copied from the v2.2.9 lockfiles only for otherwise identical entries), MIT license of the `jwc` and `claude-e` sub-packages, Electron package license | 6 | +1,589 / -204 |
 | `6d1901a` | 2026-12-21 | - | Point the `jwc` sidecar's default skills catalog back to upstream `lidge-jun/cli-jaw-skills`; the renamed URL never existed | 2 | +19 / -1 |
+| `9348443` | 2026-12-21 | - | Credit CLI-JAW and state `Apache-2.0 AND MIT` in the GitHub Pages footers (`docs/index.html`, `docs/windows.html`), which had said `Apache-2.0 License` since `21dd23c`; footer attribution test; `structure/infra.md` package metadata aligned with `package.json` | 4 | +23 / -4 |
 
 ## What remains upstream code
 
@@ -141,6 +152,13 @@ Upstream identifiers remain in the code, for example `jaw-ceo`, `jawcode`,
   upstream `lidge-jun/cli-jaw-skills` repository, which has no license file.
   The main application does not fetch a remote catalog unless
   `WEASLEY_PODEX_SKILLS_REPO` is set.
+- `package.json` and `electron/package.json` keep `"author": "Weasley
+  Contributors"`, which `tests/unit/weasley-podex-rebrand-contract.test.ts`
+  pins. Upstream's value was `"CLI-JAW Contributors"`. The CLI-JAW authors are
+  credited in the `contributors` field, NOTICE, `LICENSES/MIT-CLI-JAW.txt` and
+  the README fork notices. A combined string such as `Weasley Contributors
+  (fork of CLI-JAW)` was not used, because npm's person-string format reads
+  text in parentheses as a URL.
 
 ## Local test run for the attribution changes
 
@@ -171,3 +189,34 @@ in `tests/unit/web-ui-build-output-guard.test.ts`)
 expects empty stderr and receives Node 26's `DEP0205` deprecation warning for
 `module.register()`. The `Tests` workflow on `main` passed for `2a81d39`
 (run 40839885196).
+
+### macOS re-run (2026-12-21)
+
+The same steps were run again on macOS after the Pages footer fix, with
+`WEASLEY_PODEX_TEST_CONCURRENCY=4`. Environment: macOS 27 (arm64, Apple M6),
+Node v26.15.1, npm 11.21.3. The "before" run used a fresh clone of `main`
+placed outside the home directory; the "after" run used this checkout.
+
+| Commit | Test files | Tests | Pass | Fail | Skipped | `gate:all` |
+|---|---|---|---|---|---|---|
+| `2a81d39` (before) | 782 | 5,671 | 5,615 | 4 | 52 | not run |
+| `9348443` (after) | 783 | 5,679 | 5,625 | 2 | 52 | 14/14 pass |
+
+The 8 added tests are the 7 in `tests/unit/upstream-attribution.test.ts` and
+the 1 in `tests/unit/skills-source-policy.test.ts`. The new footer test fails
+when the two pages are reverted to their previous footers. None of the
+failing tests is in a file this branch changes, and the branch changes no
+file under `src/`, `lib/`, `bin/` or `scripts/`:
+
+- Both runs fail the two `build output CLI ... path needing URL encoding`
+  tests in `tests/unit/web-ui-build-output-guard.test.ts`. They expect empty
+  stderr and receive Node 26's `DEP0205` warning for `module.register()`.
+- The "before" run also fails
+  `project git summary rejects repo roots outside the home guard`
+  (`tests/unit/project-git-summary.test.ts`). The test passes
+  `process.cwd()` as the project directory, so its result depends on where the
+  checkout is; it fails in a clone outside the home directory.
+- The "before" run also failed one `tests/unit/widget-watcher.test.ts` case on
+  a 1.5 s timeout. That file passes when run alone, so it is timing-dependent.
+
+CI runs the suite on ubuntu-latest with Node 24 after a push.
