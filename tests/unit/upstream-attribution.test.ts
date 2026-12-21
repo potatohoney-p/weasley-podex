@@ -24,12 +24,19 @@ test('upstream MIT license text is kept verbatim', () => {
     assert.ok(text.includes('Permission is hereby granted, free of charge'));
 });
 
-test('NOTICE credits CLI-JAW and points at the upstream license', () => {
+test('NOTICE and the root LICENSE credit CLI-JAW and point at the upstream license', () => {
     const notice = read('NOTICE');
     assert.ok(notice.includes(UPSTREAM_URL));
     assert.ok(notice.includes(UPSTREAM_COPYRIGHT));
     assert.ok(notice.includes('LICENSES/MIT-CLI-JAW.txt'));
     assert.ok(notice.includes('cfecea60f2af7ba870a89c1fbd271aebc20eacd5'));
+
+    // GitHub's License tab shows only the root LICENSE (Apache-2.0), so its
+    // copyright line must also name the MIT-licensed CLI-JAW portion.
+    const license = read('LICENSE');
+    assert.ok(license.includes('Portions Copyright (c) 2026 CLI-Jaw Contributors'),
+        'LICENSE copyright line must credit CLI-Jaw Contributors');
+    assert.ok(license.includes('LICENSES/MIT-CLI-JAW.txt'), 'LICENSE must point at the upstream MIT text');
 });
 
 test('every README starts with the fork notice', () => {
