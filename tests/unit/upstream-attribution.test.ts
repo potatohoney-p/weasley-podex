@@ -42,6 +42,20 @@ test('every README starts with the fork notice', () => {
     }
 });
 
+test('GitHub Pages footers credit CLI-JAW and state both licenses', () => {
+    // docs/ is deployed as the public website by .github/workflows/pages.yml.
+    for (const path of ['docs/index.html', 'docs/windows.html']) {
+        const html = read(path);
+        const footer = html.slice(html.lastIndexOf('<footer'), html.lastIndexOf('</footer>'));
+        assert.ok(footer.length > 0, `${path} must have a footer`);
+        assert.ok(footer.includes(`href="${UPSTREAM_URL}"`), `${path} footer must link the upstream`);
+        assert.ok(footer.includes('Apache-2.0 AND MIT'), `${path} footer must state both licenses`);
+        assert.ok(!/Apache-2\.0 License/.test(footer), `${path} footer must not claim Apache-2.0 alone`);
+    }
+    assert.ok(read('docs/windows.html').includes('Made with ❤️ by the CLI-JAW community'),
+        'docs/windows.html must keep the upstream community credit');
+});
+
 test('package metadata declares the MIT upstream portion and ships its license', () => {
     const pkg = JSON.parse(read('package.json'));
     assert.equal(pkg.license, 'Apache-2.0 AND MIT');

@@ -21,12 +21,12 @@ aliases: [Weasley Podex Infra, infrastructure modules, core runtime]
 | --- | --- |
 | package | `weasley-podex` |
 | version | `2.2.9` |
-| author / license | `Weasley Contributors` / `Apache-2.0` |
+| author / contributors / license | `Weasley Contributors` / `CLI-Jaw Contributors (https://github.com/lidge-ai/cli-jaw)` / `Apache-2.0 AND MIT` |
 | repository | `https://github.com/potatohoney-p/weasley-podex` |
 | type | `module` |
 | Node engine | `>=22.4.0` |
 | bin | sole public `weasley-podex` → historical internal entrypoint `dist/bin/podex.js` |
-| published files | `dist/`, `public/`, `scripts/`, `LICENSE`, `NOTICE`, `README.md`, `package.json` |
+| published files | `dist/` (without `dist/src/lib/native/*.node`), `public/`, `skills_ref/`, `mcp-ref/`, `scripts/`, `LICENSE`, `NOTICE`, `LICENSES/`, `README.md`, `package.json` |
 
 ### `package.json` scripts
 
