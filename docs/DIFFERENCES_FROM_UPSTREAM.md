@@ -214,25 +214,35 @@ expects empty stderr and receives Node 26's `DEP0205` deprecation warning for
 
 ### macOS re-run (2026-12-21)
 
-The same steps were run again on macOS after the Pages footer fix, with
-`WEASLEY_PODEX_TEST_CONCURRENCY=4`. Environment: macOS 27 (arm64, Apple M6),
-Node v26.15.1, npm 11.21.3. The "before" run used a fresh clone of `main`
-placed outside the home directory; the "after" run used this checkout.
+The same steps were run again on macOS after the Pages footer fix and again
+after the `LICENSE` credit, with `WEASLEY_PODEX_TEST_CONCURRENCY=4`.
+Environment: macOS 27 (arm64, Apple M6), Node v26.15.1, npm 11.21.3. The
+"before" run used a fresh clone of `main` placed outside the home directory;
+the "after" runs used this checkout.
 
 | Commit | Test files | Tests | Pass | Fail | Skipped | `gate:all` |
 |---|---|---|---|---|---|---|
 | `2a81d39` (before) | 782 | 5,671 | 5,615 | 4 | 52 | not run |
 | `9348443` (after) | 783 | 5,679 | 5,625 | 2 | 52 | 14/14 pass |
+| `59e61f2` (after the `LICENSE` credit) | 783 | 5,679 | 5,625 | 2 | 52 | 14/14 pass |
 
 The 8 added tests are the 7 in `tests/unit/upstream-attribution.test.ts` and
 the 1 in `tests/unit/skills-source-policy.test.ts`. The new footer test fails
-when the two pages are reverted to their previous footers. None of the
-failing tests is in a file this branch changes, and the branch changes no
-file under `src/`, `lib/`, `bin/` or `scripts/`:
+when the two pages are reverted to their previous footers. At `59e61f2` the
+NOTICE attribution test also checks the copyright line of the root `LICENSE`;
+it fails with the `LICENSE` from before `40f17ef`. None of the failing tests
+is in a file this branch changes, and the branch changes no file under
+`src/`, `lib/`, `bin/` or `scripts/`:
 
-- Both runs fail the two `build output CLI ... path needing URL encoding`
-  tests in `tests/unit/web-ui-build-output-guard.test.ts`. They expect empty
-  stderr and receive Node 26's `DEP0205` warning for `module.register()`.
+- All runs fail the two `build output CLI ... path needing URL encoding`
+  tests in `tests/unit/web-ui-build-output-guard.test.ts`. On macOS the
+  default temporary directory is under `/var`, a symlink to `/private/var`.
+  The main-module check in `scripts/check-web-ui-build-output.ts` compares
+  `import.meta.url`, which resolves the symlink, with `process.argv[1]`, which
+  does not, so the copied CLI exits 0 without output. With `TMPDIR` set to a
+  directory outside that symlink, the "rejects" test passes and the "reports"
+  test fails only because it expects empty stderr and receives Node 26's
+  `DEP0205` warning for `module.register()`.
 - The "before" run also fails
   `project git summary rejects repo roots outside the home guard`
   (`tests/unit/project-git-summary.test.ts`). The test passes
