@@ -2,6 +2,8 @@
 name = "claude-e"
 version = "0.1.0"
 edition = "2024"
+description = "PTY wrapper for interactive Claude Code — emits Claude-like stream-json JSONL"
+license = "MIT"
 publish = false
 
 [dependencies]

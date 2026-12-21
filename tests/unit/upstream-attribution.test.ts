@@ -51,4 +51,27 @@ test('package metadata declares the MIT upstream portion and ships its license',
         (pkg.contributors ?? []).some((entry: string) => entry.includes('CLI-Jaw Contributors') && entry.includes(UPSTREAM_URL)),
         'package.json contributors must credit CLI-Jaw Contributors',
     );
+
+    const electronPkg = JSON.parse(read('electron/package.json'));
+    assert.equal(electronPkg.license, 'Apache-2.0 AND MIT');
+});
+
+test('upstream-derived sub-packages keep their upstream MIT license field', () => {
+    const jwc = JSON.parse(read('electron/sidecar/jawcode/packages/jwc/package.json'));
+    assert.equal(jwc.license, 'MIT');
+    assert.match(read('native/claude-e/Cargo.toml'), /^license = "MIT"$/m);
+});
+
+test('lockfiles keep per-package license metadata', () => {
+    for (const path of ['package-lock.json', 'electron/package-lock.json']) {
+        const lock = JSON.parse(read(path));
+        const entries = Object.entries(lock.packages as Record<string, { license?: string }>);
+        assert.equal(lock.packages[''].license, 'Apache-2.0 AND MIT', `${path} root license must match package.json`);
+        const dependencyEntries = entries.filter(([key]) => key !== '');
+        const licensed = dependencyEntries.filter(([, entry]) => typeof entry.license === 'string');
+        // Upstream v2.2.9 lists a license for all but a handful of entries; a
+        // bulk strip would drop this ratio to zero.
+        assert.ok(licensed.length >= dependencyEntries.length * 0.9,
+            `${path}: only ${licensed.length} of ${dependencyEntries.length} entries carry a license field`);
+    }
 });

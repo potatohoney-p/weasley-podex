@@ -3,7 +3,7 @@
     "version":  "0.1.0",
     "description":  "Electron desktop shell for the Weasley Podex manager dashboard",
     "author":  "Weasley Contributors",
-    "license":  "Apache-2.0",
+    "license":  "Apache-2.0 AND MIT",
     "private":  true,
     "main":  "out/main/index.js",
     "type":  "module",
