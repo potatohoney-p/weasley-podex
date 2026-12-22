@@ -16,6 +16,8 @@
 
 ## Install
 
+> **Note.** The only published npm release, `weasley-podex` 2.2.9 (2026-08-02), predates the fixes and the attribution corrections in this repository, and its package metadata lists the license as `Apache-2.0` only. The license of this repository is `Apache-2.0 AND MIT` (see [NOTICE](NOTICE)). Until a new release is published, `npm install -g weasley-podex` installs the 2.2.9 code; to run the current code, clone this repository instead.
+
 <details>
 <summary><b>Safe install</b> — for existing users who want minimal changes</summary>
 
